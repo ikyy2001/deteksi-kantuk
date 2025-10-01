@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Mata - By Kayyzy</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mediapipe/0.10.9/mediapipe.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🚨 Deteksi Mata </h1>
+            <p>Sistem Deteksi Kantuk Canggih dengan Teknologi AI</p>
+        </div>
+
+        <div class="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="videoElement" autoplay muted playsinline></video>
+                    <div class="video-overlay" id="videoOverlay"></div>
+                    <div class="status-indicator status-loading" id="statusIndicator">
+                        📡 Memuat Model AI...
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-group">
+                    <h3>🎮 Kontrol Utama</h3>
+                    <button class="btn btn-start" id="startBtn">🚀 Mulai Deteksi</button>
+                    <button class="btn btn-stop" id="stopBtn" style="display: none;">⏹️ Berhenti</button>
+                </div>
+
+                <div class="control-group">
+                    <h3>📷 Pilih Kamera</h3>
+                    <div class="select-container">
+                        <select id="cameraSelect"></select>
+                    </div>
+                    <button class="btn" id="refreshCamerasBtn">🔄 Muat Ulang Daftar Kamera</button>
+                </div>
+
+                <div class="control-group">
+                    <h3>⚙️ Pengaturan Sensitivitas</h3>
+                    <div class="slider-container">
+                        <label>Durasi Mata Tertutup: <span id="durationValue">2.0</span> detik</label>
+                        <input type="range" class="slider" id="durationSlider" min="1" max="5" step="0.5" value="2">
+                    </div>
+                    <div class="slider-container">
+                        <label>Sensitivitas: <span id="sensitivityValue">Medium</span></label>
+                        <input type="range" class="slider" id="sensitivitySlider" min="1" max="3" step="1" value="2">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>🔊 Pilih Alarm</h3>
+                    <div class="select-container">
+                        <select id="alarmSelect">
+                            <option value="beep">🔔 Beep Klasik</option>
+                            <option value="siren">🚨 Sirine</option>
+                            <option value="bell">🔔 Bell</option>
+                            <option value="horn">📯 Horn</option>
+                            <option value="custom">🎵 Audio Custom</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="testAlarmBtn" style="background: linear-gradient(45deg, #ffa726, #ff9800);">🎵 Test Alarm</button>
+                    
+                    <div class="custom-audio-container" id="customAudioContainer" style="display: none;">
+                        <input type="file" id="customAudioFile" accept="audio/*" style="display: none;">
+                        <div id="customAudioText">
+                            📁 Klik atau seret file audio di sini<br>
+                            <small>Format: MP3, WAV, OGG</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-card">
+                <h3>📊 Statistik Real-time</h3>
+                <div class="stat-item">
+                    <span>Status Saat Ini:</span>
+                    <span class="stat-value" id="currentStatus">Normal</span>
+                </div>
+                <div class="stat-item">
+                    <span>Total Deteksi Kantuk:</span>
+                    <span class="stat-value" id="drowsyCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Waktu Monitoring:</span>
+                    <span class="stat-value" id="monitoringTime">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span>Eye Aspect Ratio:</span>
+                    <span class="stat-value" id="earValue">0.00</span>
+                </div>
+            </div>
+
+            <div class="stats-card">
+                <h3>📝 Log Aktivitas</h3>
+                <div class="log-container" id="logContainer">
+                    <div class="log-item">
+                        <span>Sistem siap digunakan</span>
+                        <span id="initTime"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
